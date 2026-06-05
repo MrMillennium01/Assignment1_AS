@@ -85,4 +85,13 @@ public class TestTextRange {
         //log.info(this.text.sortedAllHowOften(8).toString());
         assertEquals("the", this.text.findMostFrequentNext("of"));
     }
+
+    @Test
+    void testFindLinesWithWords() throws IOException {
+        this.text = this.text.getPart(1, 209);
+        this.text.normalize();
+        this.text.findLinesWithWord("the");
+        //log.info(this.text.sortedAllHowOften(8).toString());
+        assertEquals(56, this.text.getText().size());
+    }
 }

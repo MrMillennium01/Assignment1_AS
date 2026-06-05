@@ -1,4 +1,5 @@
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 import lombok.extern.java.Log;
 
@@ -42,6 +43,13 @@ public class TextRange {
         this.endIndex = endIndex;
         this.bookName = textName;
         this.text = someText;
+    }
+
+    public TextRange(TextRange other){
+        this.text = other.text;
+        this.bookName = other.bookName;
+        this.startIndex = other.startIndex;
+        this.endIndex = other.endIndex;
     }
 
     // TODO: make more logs
@@ -150,5 +158,15 @@ public class TextRange {
         entryList.sort((a, b) -> b.getValue() - a.getValue());
 
         return entryList.getFirst().getKey();
+    }
+
+    public void findLinesWithWord(String word){
+        ArrayList<String> filteredText = new ArrayList<>();
+        for (String line : this.text){
+            if (line.contains(word)){
+                filteredText.add(line);
+            }
+        }
+        this.text = filteredText;
     }
 }
